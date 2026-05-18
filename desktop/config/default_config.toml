@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════
+# OmniVoice Desktop - Default Configuration
+# ═══════════════════════════════════════════════════════
+# Copy this file to ~/.omnivoice/config.toml and customize.
+
+[general]
+# UI language: "en" or "vi" or "zh"
+language = "en"
+# Theme: "dark" or "light"
+theme = "dark"
+# Auto-play generated audio
+auto_play = true
+
+[engine]
+# Model path (local directory or HuggingFace repo ID)
+# Leave empty to auto-detect from ~/.omnivoice/models/omnivoice
+model_path = ""
+# Compute device: "auto", "cuda", "mps", "cpu"
+device = "auto"
+# Data type: "float16" (recommended for GPU) or "float32"
+dtype = "float16"
+# API server port
+port = 9721
+
+[generation]
+# Default inference steps (4=fast, 32=balanced, 64=best quality)
+default_num_step = 32
+# Classifier-free guidance scale
+default_guidance_scale = 2.0
+# Speaking speed (1.0 = normal)
+default_speed = 1.0
+# Apply denoising
+denoise = true
+# Preprocess reference audio (silence removal, trimming)
+preprocess_prompt = true
+# Post-process output (silence removal, fade-in/out)
+postprocess_output = true
+
+[asr]
+# Auto-load Whisper ASR at startup
+auto_load = false
+# ASR model path (leave empty for default whisper-large-v3-turbo)
+model_path = ""
+
+[performance]
+# Maximum output duration in seconds
+max_audio_duration = 300
+# Long-form text chunking duration (seconds)
+chunk_duration = 15.0
+# Only chunk if estimated duration exceeds this threshold
+chunk_threshold = 30.0
+
+[output]
+# Output directory for saved audio
+output_dir = "~/.omnivoice/output"
+# Default output format
+format = "wav"
+# Auto-save generated audio
+auto_save = false
